@@ -1,0 +1,16 @@
+# Changelog
+
+## 1.2.0
+- Nome e tabella generici (`Firewall VLAN`, tabella `inet firewall_vlan`).
+- Pubblicata come repository di app installabile dallo store.
+- Architetture aarch64, amd64, armv7.
+
+## 1.1.0
+- Interfaccia, porte TCP, porte UDP e ping configurabili dalla scheda Configurazione.
+- Controllo delle regole con `nft -c` prima di applicarle.
+
+## 1.0.1
+- Tolta la porta UDP 8899.
+
+## 1.0.0
+- Prima versione: regole fisse per `end0.20`.

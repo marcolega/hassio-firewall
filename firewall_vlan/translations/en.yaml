@@ -1,0 +1,13 @@
+configuration:
+  interfaccia:
+    name: Interface
+    description: "HA interface in the VLAN to protect (e.g. end0.20)"
+  porte_tcp:
+    name: Open TCP ports
+    description: "HA TCP ports reachable from VLAN devices"
+  porte_udp:
+    name: Open UDP ports
+    description: "HA UDP ports reachable from VLAN devices"
+  ping:
+    name: Ping
+    description: "Allow VLAN devices to ping HA"
