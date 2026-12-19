@@ -4,7 +4,7 @@ Repository di app (add-on) per Home Assistant OS.
 
 | App | Descrizione |
 |---|---|
-| [Hass.io Firewall](hassio_firewall/) | Chiude Home Assistant su un'interfaccia di rete (VLAN IoT, rete ospiti, Wi-Fi…): passano solo le risposte alle connessioni aperte da HA e le porte che scegli |
+| [Hass.io Firewall](hassio_firewall/) | Chiude Home Assistant su una o più interfacce di rete (VLAN IoT, rete ospiti, Wi-Fi…): passano solo le risposte alle connessioni aperte da HA e le porte che scegli |
 
 ## Installazione
 

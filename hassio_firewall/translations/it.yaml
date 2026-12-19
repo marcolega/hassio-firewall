@@ -1,7 +1,10 @@
 configuration:
-  interfaccia:
-    name: Interfaccia
-    description: "Interfaccia di rete di HA da proteggere, come la mostra il sistema (es. end0.20 = VLAN 20 sulla scheda end0, oppure wlan0)"
+  interfacce:
+    name: Interfacce
+    description: "Interfacce di rete di HA da proteggere, come le mostra il sistema (es. end0.20 = VLAN 20 sulla scheda end0, oppure wlan0); stesse regole per tutte"
+  internet:
+    name: Internet attraverso HA
+    description: "Tra le interfacce sopra, quelle i cui dispositivi possono uscire su internet attraverso HA (solo indirizzi pubblici; le reti private restano bloccate)"
   porte_tcp:
     name: Porte TCP aperte
     description: "Porte TCP di HA raggiungibili da quell'interfaccia (es. 1883 e 8883 per MQTT)"

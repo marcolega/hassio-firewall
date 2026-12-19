@@ -1,7 +1,10 @@
 configuration:
-  interfaccia:
-    name: Interface
-    description: "HA network interface to protect, as the system names it (e.g. end0.20 = VLAN 20 on end0, or wlan0)"
+  interfacce:
+    name: Interfaces
+    description: "HA network interfaces to protect, as the system names them (e.g. end0.20 = VLAN 20 on end0, or wlan0); same rules for all"
+  internet:
+    name: Internet through HA
+    description: "Among the interfaces above, those whose devices may reach the internet through HA (public addresses only; private networks stay blocked)"
   porte_tcp:
     name: Open TCP ports
     description: "HA TCP ports reachable from that interface (e.g. 1883 and 8883 for MQTT)"

@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0
+- Più interfacce: l'opzione `interfaccia` diventa l'elenco `interfacce`
+  (la vecchia opzione singola, se presente, viene ancora letta).
+- Nuova opzione `internet`: per le interfacce elencate passa il transito verso
+  internet (solo indirizzi pubblici) e resta bloccata ogni rete privata. Pensata
+  per i client dell'app Access Point su `wlan0`.
+- Porta UDP 67 (DHCP) tra quelle aperte di default.
+
 ## 2.0.0
 - Nuovo nome: **Hass.io Firewall**. Funziona su qualsiasi interfaccia di rete,
   non solo sulle VLAN.

@@ -6,14 +6,18 @@ le altre app…). È un problema quando HA ha un piede in una rete di cui non ci
 fida del tutto: una VLAN di dispositivi IoT, una rete ospiti, un access point.
 
 Questa app applica al sistema una tabella **nftables** (`inet hassio_firewall`)
-che, sull'interfaccia scelta (una qualsiasi: VLAN, scheda di rete, Wi-Fi):
+che, sulle interfacce scelte (una o più, qualsiasi: VLAN, scheda di rete, Wi-Fi):
 
 - lascia passare le **risposte** alle connessioni aperte da Home Assistant
   (è HA che comanda i dispositivi: ESPHome, WiZ, Xiaomi, Chromecast…);
 - lascia passare solo le **porte TCP e UDP** elencate nella configurazione;
 - scarta tutto il resto;
 - blocca il **transito**: un dispositivo su quell'interfaccia non può usare HA
-  come ponte verso i container delle app o verso altre reti.
+  come ponte verso i container delle app o verso altre reti;
+- **eccezione, solo per le interfacce elencate in `internet`:** il transito verso
+  indirizzi *pubblici* passa (HA fa da router verso internet, come con l'app
+  Access Point), mentre resta bloccato tutto ciò che è rete privata
+  (10/8, 172.16/12, 192.168/16…), cioè LAN, VLAN, VPN e container.
 
 Le altre interfacce di HA (per esempio la LAN principale) non vengono toccate.
 
@@ -21,7 +25,8 @@ Le altre interfacce di HA (per esempio la LAN principale) non vengono toccate.
 
 | Opzione | Significato | Predefinito |
 |---|---|---|
-| `interfaccia` | Interfaccia di HA da proteggere, come la mostra il sistema: `end0.20` (VLAN 20 sulla scheda `end0`), `eth1`, `wlan0`… | `end0.20` |
+| `interfacce` | Elenco delle interfacce di HA da proteggere, come le mostra il sistema: `end0.20` (VLAN 20 sulla scheda `end0`), `eth1`, `wlan0`… Le stesse regole valgono per tutte | `end0.20`, `wlan0` |
+| `internet` | Tra le interfacce sopra, quelle i cui dispositivi possono uscire su internet *attraverso HA* (solo indirizzi pubblici). Serve per `wlan0` dell'app Access Point; non serve per una VLAN che esce dal router | `wlan0` |
 | `porte_tcp` | Porte TCP di HA raggiungibili dai dispositivi | `1883`, `8883` (MQTT) |
 | `porte_udp` | Porte UDP di HA raggiungibili dai dispositivi | `5353` (mDNS), `1900` (SSDP), `38900` (WiZ) |
 | `ping` | I dispositivi possono fare ping a HA | `true` |
@@ -39,6 +44,7 @@ Porte utili:
 |---|---|
 | UDP 5353 | mDNS: annunci di Chromecast, ESPHome, stampanti… |
 | UDP 1900 | SSDP/UPnP: annunci di TV, DLNA, bridge. Con la 1900 nella lista passano anche le risposte SSDP alle ricerche di HA |
+| UDP 67 | DHCP: serve se l'app Access Point (o altro) assegna gli indirizzi su quell'interfaccia |
 | UDP 38900 | Lampadine WiZ: aggiornamenti di stato verso HA |
 | TCP 1883 / 8883 | MQTT (normale / TLS), se dei dispositivi pubblicano sul broker di HA |
 | TCP 8123 | Interfaccia di HA: serve solo se un dispositivo deve scaricare file da HA (es. TTS su un Chromecast) |
