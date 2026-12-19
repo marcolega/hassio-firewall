@@ -1,8 +1,8 @@
-name: Firewall VLAN
-version: "1.2.0"
-slug: firewall_vlan
-description: "Chiude Home Assistant ai dispositivi di una VLAN: passano solo le risposte a HA e le porte scelte"
-url: "https://github.com/marcolega/ha-app-firewall-vlan"
+name: Hass.io Firewall
+version: "2.0.0"
+slug: hassio_firewall
+description: "Chiude Home Assistant su un'interfaccia di rete (VLAN IoT, rete ospiti…): passano solo le risposte a HA e le porte scelte"
+url: "https://github.com/marcolega/hassio-firewall"
 arch:
   - aarch64
   - amd64

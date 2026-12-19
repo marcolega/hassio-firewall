@@ -1,31 +1,37 @@
-# Firewall VLAN
+# Hass.io Firewall
 
-Home Assistant OS non ha un firewall configurabile: se HA ha un'interfaccia in
-una VLAN di dispositivi IoT o ospiti, quei dispositivi vedono tutte le porte di
-HA (interfaccia 8123, SSH, MQTT, Node-RED, le altre app…).
+Home Assistant OS non ha un firewall configurabile: chi sta su una rete
+collegata a HA vede tutte le sue porte (interfaccia 8123, SSH, MQTT, Node-RED,
+le altre app…). È un problema quando HA ha un piede in una rete di cui non ci si
+fida del tutto: una VLAN di dispositivi IoT, una rete ospiti, un access point.
 
-Questa app applica al sistema una tabella **nftables** (`inet firewall_vlan`)
-che, sull'interfaccia scelta:
+Questa app applica al sistema una tabella **nftables** (`inet hassio_firewall`)
+che, sull'interfaccia scelta (una qualsiasi: VLAN, scheda di rete, Wi-Fi):
 
 - lascia passare le **risposte** alle connessioni aperte da Home Assistant
   (è HA che comanda i dispositivi: ESPHome, WiZ, Xiaomi, Chromecast…);
 - lascia passare solo le **porte TCP e UDP** elencate nella configurazione;
 - scarta tutto il resto;
-- blocca il **transito**: un dispositivo della VLAN non può usare HA come ponte
-  verso i container delle app o verso altre reti.
+- blocca il **transito**: un dispositivo su quell'interfaccia non può usare HA
+  come ponte verso i container delle app o verso altre reti.
 
-Le altre interfacce di HA (la LAN principale) non vengono toccate.
+Le altre interfacce di HA (per esempio la LAN principale) non vengono toccate.
 
 ## Configurazione
 
 | Opzione | Significato | Predefinito |
 |---|---|---|
-| `interfaccia` | Interfaccia di HA nella VLAN da proteggere, come la mostra il sistema (VLAN 20 sulla scheda `end0` → `end0.20`) | `end0.20` |
+| `interfaccia` | Interfaccia di HA da proteggere, come la mostra il sistema: `end0.20` (VLAN 20 sulla scheda `end0`), `eth1`, `wlan0`… | `end0.20` |
 | `porte_tcp` | Porte TCP di HA raggiungibili dai dispositivi | `1883`, `8883` (MQTT) |
 | `porte_udp` | Porte UDP di HA raggiungibili dai dispositivi | `5353` (mDNS), `1900` (SSDP), `38900` (WiZ) |
 | `ping` | I dispositivi possono fare ping a HA | `true` |
 
 Dopo una modifica: **Salva** e **Riavvia** l'app.
+
+> **Attenzione:** non scegliere l'interfaccia da cui usi Home Assistant (di solito
+> la LAN principale, es. `end0`) senza aprire anche la porta TCP `8123`: ti
+> chiuderesti fuori dall'interfaccia web. Per rimediare, ferma l'app dall'app
+> mobile o con `ha apps stop` dalla console del sistema.
 
 Porte utili:
 

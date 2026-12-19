@@ -1,0 +1,13 @@
+configuration:
+  interfaccia:
+    name: Interfaccia
+    description: "Interfaccia di rete di HA da proteggere, come la mostra il sistema (es. end0.20 = VLAN 20 sulla scheda end0, oppure wlan0)"
+  porte_tcp:
+    name: Porte TCP aperte
+    description: "Porte TCP di HA raggiungibili da quell'interfaccia (es. 1883 e 8883 per MQTT)"
+  porte_udp:
+    name: Porte UDP aperte
+    description: "Porte UDP di HA raggiungibili da quell'interfaccia (5353 mDNS, 1900 SSDP, 38900 WiZ)"
+  ping:
+    name: Ping
+    description: "Permette ai dispositivi su quell'interfaccia di fare ping a HA"

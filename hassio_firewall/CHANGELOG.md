@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.0
+- Nuovo nome: **Hass.io Firewall**. Funziona su qualsiasi interfaccia di rete,
+  non solo sulle VLAN.
+- Nuovo repository `marcolega/hassio-firewall`, slug `hassio_firewall`,
+  tabella `inet hassio_firewall`. Chi aveva *Firewall VLAN* deve installare
+  questa app e disinstallare la vecchia (le opzioni vanno ricopiate).
+- Icona e logo.
+
 ## 1.2.0
 - Nome e tabella generici (`Firewall VLAN`, tabella `inet firewall_vlan`).
 - Pubblicata come repository di app installabile dallo store.

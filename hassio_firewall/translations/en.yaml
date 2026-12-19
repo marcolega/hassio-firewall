@@ -1,0 +1,13 @@
+configuration:
+  interfaccia:
+    name: Interface
+    description: "HA network interface to protect, as the system names it (e.g. end0.20 = VLAN 20 on end0, or wlan0)"
+  porte_tcp:
+    name: Open TCP ports
+    description: "HA TCP ports reachable from that interface (e.g. 1883 and 8883 for MQTT)"
+  porte_udp:
+    name: Open UDP ports
+    description: "HA UDP ports reachable from that interface (5353 mDNS, 1900 SSDP, 38900 WiZ)"
+  ping:
+    name: Ping
+    description: "Allow devices on that interface to ping HA"
