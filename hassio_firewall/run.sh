@@ -13,6 +13,7 @@ PRIV="10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 169.254.0.0/16, 100.64.0.0/10, 
 TCP=$(jq -r '.porte_tcp | map(tostring) | join(", ")' "$OPT")
 UDP=$(jq -r '.porte_udp | map(tostring) | join(", ")' "$OPT")
 PING=$(jq -r '.ping' "$OPT")
+VICINI6=$(jq -r '.ipv6_vicini' "$OPT")
 SSDP=$(jq -r '.porte_udp | index(1900) != null' "$OPT")
 
 {
@@ -22,6 +23,8 @@ SSDP=$(jq -r '.porte_udp | index(1900) != null' "$OPT")
   echo '  chain input {'
   echo '    type filter hook input priority filter - 10; policy accept;'
   echo "    iifname { $IFS_LIST } ct state established,related accept comment \"risposte alle connessioni aperte da HA\""
+  # prima di "invalid drop"; niente router advertisement: un dispositivo non deve poter cambiare le rotte di HA
+  [ "$VICINI6" = "true" ] && echo "    iifname { $IFS_LIST } icmpv6 type { nd-neighbor-solicit, nd-neighbor-advert, mld-listener-query } accept comment \"IPv6: ricerca dei vicini\""
   echo "    iifname { $IFS_LIST } ct state invalid drop"
   [ -n "$UDP" ] && echo "    iifname { $IFS_LIST } udp dport { $UDP } accept comment \"porte UDP aperte\""
   [ "$SSDP" = "true" ] && echo "    iifname { $IFS_LIST } udp sport 1900 accept comment \"SSDP risposte alle ricerche di HA\""
@@ -48,7 +51,7 @@ if ! nft -c -f "$REGOLE"; then
   echo "ERRORE: regole non valide, filtro NON applicato. Regole generate:"; cat "$REGOLE"; exit 1
 fi
 nft -f "$REGOLE"
-echo "Filtro applicato su $IFS_LIST (internet in transito: ${NET_LIST:-nessuna}) - TCP aperte: ${TCP:-nessuna} - UDP aperte: ${UDP:-nessuna} - ping: $PING"
+echo "Filtro applicato su $IFS_LIST (internet in transito: ${NET_LIST:-nessuna}) - TCP aperte: ${TCP:-nessuna} - UDP aperte: ${UDP:-nessuna} - ping: $PING - vicini IPv6: $VICINI6"
 
 while true; do
   sleep 300 &

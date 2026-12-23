@@ -1,5 +1,5 @@
 name: Hass.io Firewall
-version: "2.1.0"
+version: "2.2.0"
 slug: hassio_firewall
 description: "Chiude Home Assistant su una o più interfacce di rete (VLAN IoT, Wi-Fi, rete ospiti…): passano solo le risposte a HA e le porte scelte; a richiesta lascia uscire su internet"
 url: "https://github.com/marcolega/hassio-firewall"
@@ -28,6 +28,7 @@ options:
     - 38900
     - 67
   ping: true
+  ipv6_vicini: true
 schema:
   interfacce:
     - str
@@ -38,3 +39,4 @@ schema:
   porte_udp:
     - port
   ping: bool
+  ipv6_vicini: bool

@@ -14,3 +14,6 @@ configuration:
   ping:
     name: Ping
     description: "Permette ai dispositivi su quell'interfaccia di fare ping a HA"
+  ipv6_vicini:
+    name: Ricerca vicini IPv6
+    description: "Permette ai dispositivi di trovare HA in IPv6 sulla rete locale; serve per Matter. Non apre altre porte"

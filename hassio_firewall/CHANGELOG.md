@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0
+- Nuova opzione `ipv6_vicini` (attiva di default): lascia passare i messaggi
+  ICMPv6 con cui i dispositivi della stessa rete si trovano tra loro (neighbor
+  solicitation/advertisement e query MLD). Senza, nessun dispositivo raggiunge HA
+  in IPv6, nemmeno sulle porte aperte: serve per Matter. I router advertisement
+  restano bloccati.
+- Documentata la porta UDP 5540 (Matter).
+
 ## 2.1.0
 - Più interfacce: l'opzione `interfaccia` diventa l'elenco `interfacce`
   (la vecchia opzione singola, se presente, viene ancora letta).

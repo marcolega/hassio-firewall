@@ -30,6 +30,7 @@ Le altre interfacce di HA (per esempio la LAN principale) non vengono toccate.
 | `porte_tcp` | Porte TCP di HA raggiungibili dai dispositivi | `1883`, `8883` (MQTT) |
 | `porte_udp` | Porte UDP di HA raggiungibili dai dispositivi | `5353` (mDNS), `1900` (SSDP), `38900` (WiZ) |
 | `ping` | I dispositivi possono fare ping a HA | `true` |
+| `ipv6_vicini` | I dispositivi possono trovare HA in IPv6 sulla rete locale (neighbor discovery). Non apre porte: rende raggiungibili in IPv6 quelle già aperte. Serve per Matter | `true` |
 
 Dopo una modifica: **Salva** e **Riavvia** l'app.
 
@@ -46,6 +47,7 @@ Porte utili:
 | UDP 1900 | SSDP/UPnP: annunci di TV, DLNA, bridge. Con la 1900 nella lista passano anche le risposte SSDP alle ricerche di HA |
 | UDP 67 | DHCP: serve se l'app Access Point (o altro) assegna gli indirizzi su quell'interfaccia |
 | UDP 38900 | Lampadine WiZ: aggiornamenti di stato verso HA |
+| UDP 5540 | Matter: serve se HA espone dispositivi a Alexa, Google o Apple (es. Matter Hub) e i controller sono su quell'interfaccia. Richiede anche `ipv6_vicini` e la porta 5353 |
 | TCP 1883 / 8883 | MQTT (normale / TLS), se dei dispositivi pubblicano sul broker di HA |
 | TCP 8123 | Interfaccia di HA: serve solo se un dispositivo deve scaricare file da HA (es. TTS su un Chromecast) |
 
